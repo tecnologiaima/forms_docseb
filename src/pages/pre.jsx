@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import logoImage from "../assets/logo.jpg";
 
-const ENDPOINT = "https://register-responses-229745866329.northamerica-south1.run.app";
+const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.run.app";
 const REDIRECTABLE_FROM = new Set(["IKDC", "IKS", "WOMAC", "KOOS", "LYSHOLM-TEGNER"]);
 
 /**
@@ -297,7 +297,7 @@ export default function PreIntake({ onDone }) {
             style={{
                 minHeight: "100vh",
                 padding: "24px 16px 64px",
-                background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)", 
+                background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
             }}
         >
             <div style={{ maxWidth: 420, margin: "0 auto" }}>
@@ -317,62 +317,62 @@ export default function PreIntake({ onDone }) {
                     />
                 </div>
                 <div style={cardStyle}>
-            <style>
-                {`
+                    <style>
+                        {`
           @keyframes preIntakeSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
           }
         `}
-            </style>
-            {/* Título */}
-            <h2 style={{ marginTop: 4, marginBottom: 8, lineHeight: 0.5, color: palette.primary, textAlign: "left" }}>
-                Información básica
-            </h2>
-            <div style={{ marginBottom: 18, fontSize: 12, color: palette.textOnSurface, opacity: 0.9, textAlign: "left" }}>
-                {step === 0 ? "Completa tu nombre y correo." : "Completa tus datos complementarios."}
-            </div>
-
-            {step === 0 ? (
-                <>
-                    <div style={{ display: "grid", gap: 16 }}>
-                        <div>
-                            <label style={labelStyle} htmlFor="name">Nombre</label>
-                            <input
-                                id="name"
-                                type="text"
-                                value={form.name}
-                                onChange={(e) => setField("name", e.target.value)}
-                                placeholder="Nombre completo"
-                                style={inputStyle(!!errors.name)}
-                                aria-invalid={!!errors.name}
-                                aria-describedby={errors.name ? "err-name" : undefined}
-                                autoComplete="name"
-                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.name))}
-                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                            />
-                            {errors.name && <div id="err-name" style={errorStyle}>{errors.name}</div>}
-                        </div>
-
-                        <div>
-                            <label style={labelStyle} htmlFor="email">Correo</label>
-                            <input
-                                id="email"
-                                type="email"
-                                value={form.email}
-                                onChange={(e) => setField("email", e.target.value)}
-                                placeholder="nombre@dominio.com"
-                                style={inputStyle(!!errors.email)}
-                                aria-invalid={!!errors.email}
-                                aria-describedby={errors.email ? "err-email" : undefined}
-                                autoComplete="email"
-                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.email))}
-                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                            />
-                            {errors.email && <div id="err-email" style={errorStyle}>{errors.email}</div>}
-                            <div style={helpStyle}>Usaremos tu correo para enviarte resultados o recordatorios.</div>
-                        </div>
+                    </style>
+                    {/* Título */}
+                    <h2 style={{ marginTop: 4, marginBottom: 8, lineHeight: 0.5, color: palette.primary, textAlign: "left" }}>
+                        Información básica
+                    </h2>
+                    <div style={{ marginBottom: 18, fontSize: 12, color: palette.textOnSurface, opacity: 0.9, textAlign: "left" }}>
+                        {step === 0 ? "Completa tu nombre y correo." : "Completa tus datos complementarios."}
                     </div>
+
+                    {step === 0 ? (
+                        <>
+                            <div style={{ display: "grid", gap: 16 }}>
+                                <div>
+                                    <label style={labelStyle} htmlFor="name">Nombre</label>
+                                    <input
+                                        id="name"
+                                        type="text"
+                                        value={form.name}
+                                        onChange={(e) => setField("name", e.target.value)}
+                                        placeholder="Nombre completo"
+                                        style={inputStyle(!!errors.name)}
+                                        aria-invalid={!!errors.name}
+                                        aria-describedby={errors.name ? "err-name" : undefined}
+                                        autoComplete="name"
+                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.name))}
+                                        onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                    />
+                                    {errors.name && <div id="err-name" style={errorStyle}>{errors.name}</div>}
+                                </div>
+
+                                <div>
+                                    <label style={labelStyle} htmlFor="email">Correo</label>
+                                    <input
+                                        id="email"
+                                        type="email"
+                                        value={form.email}
+                                        onChange={(e) => setField("email", e.target.value)}
+                                        placeholder="nombre@dominio.com"
+                                        style={inputStyle(!!errors.email)}
+                                        aria-invalid={!!errors.email}
+                                        aria-describedby={errors.email ? "err-email" : undefined}
+                                        autoComplete="email"
+                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.email))}
+                                        onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                    />
+                                    {errors.email && <div id="err-email" style={errorStyle}>{errors.email}</div>}
+                                    <div style={helpStyle}>Usaremos tu correo para enviarte resultados o recordatorios.</div>
+                                </div>
+                            </div>
 
                             <div style={{ marginTop: 28 }}>
                                 <button
@@ -389,267 +389,267 @@ export default function PreIntake({ onDone }) {
                                 </button>
                             </div>
 
-                </>
-            ) : (
-                <>
-                    {/* Sexo en fila — solo Femenino y Masculino */}
-                    <div style={{ marginBottom: 14 }}>
-                        <span style={labelStyle}>Sexo</span>
-                        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                            {[
-                                { value: "Femenino", label: "Femenino" },
-                                { value: "Masculino", label: "Masculino" },
-                            ].map((opt) => {
-                                const selected = form.sex === opt.value;
-                                return (
-                                    <button
-                                        key={opt.value}
-                                        type="button"
-                                        onClick={() => setField("sex", opt.value)}
-                                        aria-pressed={selected}
-                                        style={{
-                                            padding: "12px 18px",
-                                            borderRadius: 999,
-                                            border: "none",
-                                            background: selected
-                                                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                                                : "#F4F6FB",
-                                            color: selected ? "#FFFFFF" : palette.primary,
-                                            fontWeight: 700,
-                                            cursor: "pointer",
-                                            transition: "box-shadow .2s ease, transform .07s ease",
-                                            textAlign: "center",
-                                            boxShadow: selected
-                                                ? "0 12px 28px rgba(31,109,165,0.35)"
-                                                : "0 6px 18px rgba(19,70,105,0.12)",
-                                        }}
-                                        onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
-                                        onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                                        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(true))}
-                                        onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                                    >
-                                        {opt.label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        {errors.sex && <div style={errorStyle}>{errors.sex}</div>}
-                    </div>
-
-                    {/* Fecha de nacimiento + edad */}
-                    <div style={{ marginBottom: 14 }}>
-                        <label style={labelStyle} htmlFor="birthdate">Fecha de nacimiento</label>
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
-                            <input
-                                id="birthdate"
-                                type="date"
-                                value={form.birthdate}
-                                onChange={(e) => setField("birthdate", e.target.value)}
-                                style={inputStyle(!!errors.birthdate)}
-                                aria-invalid={!!errors.birthdate}
-                                aria-describedby={errors.birthdate ? "err-birthdate" : undefined}
-                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.birthdate))}
-                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                            />
-                            <div
-                                style={{
-                                    alignSelf: "center",
-                                    padding: "10px 12px",
-                                    borderRadius: 12,
-                                    border: `1px dashed ${palette.primary}`,
-                                    background: palette.surfaceAlt,
-                                    color: palette.textOnSurface,
-                                    minWidth: 110,
-                                    textAlign: "center",
-                                    fontWeight: 700,
-                                }}
-                                title={ageText ? "Edad calculada automáticamente" : ""}
-                            >
-                                {ageText || "Edad —"}
-                            </div>
-                        </div>
-                        {errors.birthdate && <div id="err-birthdate" style={errorStyle}>{errors.birthdate}</div>}
-                    </div>
-
-                    {/* Cirugía */}
-                    <div style={{ marginBottom: 8 }}>
-                        <span style={labelStyle}>¿Te han operado de la rodilla?</span>
-                        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                            {[
-                                { value: false, label: "No, nunca", caption: "Sin operación previa" },
-                                { value: true, label: "Sí, tuve cirugía", caption: "Indicar hace cuánto" },
-                            ].map((opt) => {
-                                const selected = form.hasSurgery === opt.value;
-                                return (
-                                    <button
-                                        key={opt.label}
-                                        type="button"
-                                        onClick={() => setField("hasSurgery", opt.value)}
-                                        aria-pressed={selected}
-                                        style={{
-                                            flex: "1 1 180px",
-                                            padding: "14px 16px",
-                                            borderRadius: 18,
-                                            border: "none",
-                                            background: selected
-                                                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                                                : "#F4F6FB",
-                                            color: selected ? "#FFFFFF" : palette.primary,
-                                            fontWeight: 700,
-                                            cursor: "pointer",
-                                            textAlign: "left",
-                                            transition: "box-shadow .2s ease, transform .07s ease",
-                                            minWidth: 0,
-                                            boxShadow: selected
-                                                ? "0 14px 32px rgba(31,109,165,0.35)"
-                                                : "0 8px 18px rgba(19,70,105,0.12)",
-                                        }}
-                                        onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
-                                        onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                                        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(true))}
-                                        onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                                    >
-                                        <div>{opt.label}</div>
-                                        <div style={{ fontSize: 12, opacity: 0.75 }}>{opt.caption}</div>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        <div style={{ ...helpStyle, marginTop: 6 }}>
-                            Si eliges “Sí, tuve cirugía” cuéntanos hace cuánto tiempo (Años / Meses).
-                        </div>
-                    </div>
-
-                    {form.hasSurgery && (
+                        </>
+                    ) : (
                         <>
-                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 8 }}>
-                                <div>
-                                    <label style={labelStyle} htmlFor="surgeryYears">Años (0–12)</label>
-                                    <input
-                                        id="surgeryYears"
-                                        type="number"
-                                        min={0}
-                                        max={12}
-                                        value={form.surgeryYears}
-                                        placeholder="Ej. 3"
-                                        onChange={(e) =>
-                                            setField(
-                                                "surgeryYears",
-                                                e.target.value === "" ? "" : Math.max(0, Math.min(12, Number(e.target.value)))
-                                            )
-                                        }
-                                        style={inputStyle(!!errors.surgeryYears)}
-                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.surgeryYears))}
-                                        onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
-                                    />
-                                    {errors.surgeryYears && <div style={errorStyle}>Años: {errors.surgeryYears}</div>}
+                            {/* Sexo en fila — solo Femenino y Masculino */}
+                            <div style={{ marginBottom: 14 }}>
+                                <span style={labelStyle}>Sexo</span>
+                                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                                    {[
+                                        { value: "Femenino", label: "Femenino" },
+                                        { value: "Masculino", label: "Masculino" },
+                                    ].map((opt) => {
+                                        const selected = form.sex === opt.value;
+                                        return (
+                                            <button
+                                                key={opt.value}
+                                                type="button"
+                                                onClick={() => setField("sex", opt.value)}
+                                                aria-pressed={selected}
+                                                style={{
+                                                    padding: "12px 18px",
+                                                    borderRadius: 999,
+                                                    border: "none",
+                                                    background: selected
+                                                        ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
+                                                        : "#F4F6FB",
+                                                    color: selected ? "#FFFFFF" : palette.primary,
+                                                    fontWeight: 700,
+                                                    cursor: "pointer",
+                                                    transition: "box-shadow .2s ease, transform .07s ease",
+                                                    textAlign: "center",
+                                                    boxShadow: selected
+                                                        ? "0 12px 28px rgba(31,109,165,0.35)"
+                                                        : "0 6px 18px rgba(19,70,105,0.12)",
+                                                }}
+                                                onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
+                                                onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                                                onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(true))}
+                                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                            >
+                                                {opt.label}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
+                                {errors.sex && <div style={errorStyle}>{errors.sex}</div>}
+                            </div>
 
-                                <div>
-                                    <label style={labelStyle} htmlFor="surgeryMonths">Meses (0–11)</label>
+                            {/* Fecha de nacimiento + edad */}
+                            <div style={{ marginBottom: 14 }}>
+                                <label style={labelStyle} htmlFor="birthdate">Fecha de nacimiento</label>
+                                <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
                                     <input
-                                        id="surgeryMonths"
-                                        type="number"
-                                        min={0}
-                                        max={11}
-                                        value={form.surgeryMonths}
-                                        placeholder="Ej. 3"
-                                        onChange={(e) =>
-                                            setField(
-                                                "surgeryMonths",
-                                                e.target.value === "" ? "" : Math.max(0, Math.min(11, Number(e.target.value)))
-                                            )
-                                        }
-                                        style={inputStyle(!!errors.surgeryMonths)}
-                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.surgeryMonths))}
+                                        id="birthdate"
+                                        type="date"
+                                        value={form.birthdate}
+                                        onChange={(e) => setField("birthdate", e.target.value)}
+                                        style={inputStyle(!!errors.birthdate)}
+                                        aria-invalid={!!errors.birthdate}
+                                        aria-describedby={errors.birthdate ? "err-birthdate" : undefined}
+                                        onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.birthdate))}
                                         onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
                                     />
-                                    {errors.surgeryMonths && <div style={errorStyle}>Meses: {errors.surgeryMonths}</div>}
+                                    <div
+                                        style={{
+                                            alignSelf: "center",
+                                            padding: "10px 12px",
+                                            borderRadius: 12,
+                                            border: `1px dashed ${palette.primary}`,
+                                            background: palette.surfaceAlt,
+                                            color: palette.textOnSurface,
+                                            minWidth: 110,
+                                            textAlign: "center",
+                                            fontWeight: 700,
+                                        }}
+                                        title={ageText ? "Edad calculada automáticamente" : ""}
+                                    >
+                                        {ageText || "Edad —"}
+                                    </div>
+                                </div>
+                                {errors.birthdate && <div id="err-birthdate" style={errorStyle}>{errors.birthdate}</div>}
+                            </div>
+
+                            {/* Cirugía */}
+                            <div style={{ marginBottom: 8 }}>
+                                <span style={labelStyle}>¿Te han operado de la rodilla?</span>
+                                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                                    {[
+                                        { value: false, label: "No, nunca", caption: "Sin operación previa" },
+                                        { value: true, label: "Sí, tuve cirugía", caption: "Indicar hace cuánto" },
+                                    ].map((opt) => {
+                                        const selected = form.hasSurgery === opt.value;
+                                        return (
+                                            <button
+                                                key={opt.label}
+                                                type="button"
+                                                onClick={() => setField("hasSurgery", opt.value)}
+                                                aria-pressed={selected}
+                                                style={{
+                                                    flex: "1 1 180px",
+                                                    padding: "14px 16px",
+                                                    borderRadius: 18,
+                                                    border: "none",
+                                                    background: selected
+                                                        ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
+                                                        : "#F4F6FB",
+                                                    color: selected ? "#FFFFFF" : palette.primary,
+                                                    fontWeight: 700,
+                                                    cursor: "pointer",
+                                                    textAlign: "left",
+                                                    transition: "box-shadow .2s ease, transform .07s ease",
+                                                    minWidth: 0,
+                                                    boxShadow: selected
+                                                        ? "0 14px 32px rgba(31,109,165,0.35)"
+                                                        : "0 8px 18px rgba(19,70,105,0.12)",
+                                                }}
+                                                onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
+                                                onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                                                onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(true))}
+                                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                            >
+                                                <div>{opt.label}</div>
+                                                <div style={{ fontSize: 12, opacity: 0.75 }}>{opt.caption}</div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <div style={{ ...helpStyle, marginTop: 6 }}>
+                                    Si eliges “Sí, tuve cirugía” cuéntanos hace cuánto tiempo (Años / Meses).
                                 </div>
                             </div>
-                            <div style={{ ...helpStyle, marginTop: 8 }}>
-                                (En caso de no saber el tiempo exacto, poner un aproximado)
+
+                            {form.hasSurgery && (
+                                <>
+                                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 8 }}>
+                                        <div>
+                                            <label style={labelStyle} htmlFor="surgeryYears">Años (0–12)</label>
+                                            <input
+                                                id="surgeryYears"
+                                                type="number"
+                                                min={0}
+                                                max={12}
+                                                value={form.surgeryYears}
+                                                placeholder="Ej. 3"
+                                                onChange={(e) =>
+                                                    setField(
+                                                        "surgeryYears",
+                                                        e.target.value === "" ? "" : Math.max(0, Math.min(12, Number(e.target.value)))
+                                                    )
+                                                }
+                                                style={inputStyle(!!errors.surgeryYears)}
+                                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.surgeryYears))}
+                                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                            />
+                                            {errors.surgeryYears && <div style={errorStyle}>Años: {errors.surgeryYears}</div>}
+                                        </div>
+
+                                        <div>
+                                            <label style={labelStyle} htmlFor="surgeryMonths">Meses (0–11)</label>
+                                            <input
+                                                id="surgeryMonths"
+                                                type="number"
+                                                min={0}
+                                                max={11}
+                                                value={form.surgeryMonths}
+                                                placeholder="Ej. 3"
+                                                onChange={(e) =>
+                                                    setField(
+                                                        "surgeryMonths",
+                                                        e.target.value === "" ? "" : Math.max(0, Math.min(11, Number(e.target.value)))
+                                                    )
+                                                }
+                                                style={inputStyle(!!errors.surgeryMonths)}
+                                                onFocus={(e) => (e.currentTarget.style.boxShadow = focusRing(!errors.surgeryMonths))}
+                                                onBlur={(e) => (e.currentTarget.style.boxShadow = "none")}
+                                            />
+                                            {errors.surgeryMonths && <div style={errorStyle}>Meses: {errors.surgeryMonths}</div>}
+                                        </div>
+                                    </div>
+                                    <div style={{ ...helpStyle, marginTop: 8 }}>
+                                        (En caso de no saber el tiempo exacto, poner un aproximado)
+                                    </div>
+                                </>
+                            )}
+
+
+
+                            <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
+                                <button
+                                    type="button"
+                                    onClick={goBack}
+                                    disabled={submitting}
+                                    style={{
+                                        width: "50%",
+                                        padding: "12px 0",
+                                        borderRadius: 16,
+                                        border: "none",
+                                        background: "#EEF6FA",
+                                        color: palette.primary,
+                                        cursor: submitting ? "not-allowed" : "pointer",
+                                        fontWeight: 700,
+                                        boxShadow: "0 12px 26px rgba(19,70,105,0.12)",
+                                        opacity: submitting ? 0.7 : 1,
+                                    }}
+                                >
+                                    Regresar
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={finish}
+                                    disabled={submitting || !canFinish}
+                                    style={gradientBtn(submitting || !canFinish)}
+                                >
+                                    {submitting ? "Enviando..." : "Finalizar"}
+                                </button>
                             </div>
+
+                            {submitting && (
+                                <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 10, color: palette.primary }}>
+                                    <span
+                                        style={{
+                                            width: 16,
+                                            height: 16,
+                                            borderRadius: "50%",
+                                            border: `2px solid ${palette.primary}30`,
+                                            borderTopColor: palette.primary,
+                                            animation: "preIntakeSpin 0.9s linear infinite",
+                                            display: "inline-block",
+                                        }}
+                                    />
+                                    Guardando información...
+                                </div>
+                            )}
+
+                            {submitFeedback && (
+                                <div
+                                    style={{
+                                        marginTop: 12,
+                                        padding: 12,
+                                        borderRadius: 12,
+                                        background: submitFeedback.type === "success" ? "#E8FFF2" : "#FFF1F1",
+                                        color: submitFeedback.type === "success" ? "#0E6B3B" : palette.error,
+                                        border: submitFeedback.type === "success" ? "1px solid #70D39E" : `1px solid ${palette.error}`,
+                                        fontSize: 13,
+                                        textAlign: "left",
+                                    }}
+                                >
+                                    {submitFeedback.message}
+                                </div>
+                            )}
+
+                            <details style={{ marginTop: 16 }}>
+                                <summary>Vista previa JSON</summary>
+                                <pre style={{ background: "#f7f7f7", padding: 12, borderRadius: 8, textAlign: "left" }}>
+                                    {JSON.stringify(form, null, 2)}
+                                </pre>
+                            </details>
                         </>
                     )}
-
-
-
-                    <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
-                        <button
-                            type="button"
-                            onClick={goBack}
-                            disabled={submitting}
-                            style={{
-                                width: "50%",
-                                padding: "12px 0",
-                                borderRadius: 16,
-                                border: "none",
-                                background: "#EEF6FA",
-                                color: palette.primary,
-                                cursor: submitting ? "not-allowed" : "pointer",
-                                fontWeight: 700,
-                                boxShadow: "0 12px 26px rgba(19,70,105,0.12)",
-                                opacity: submitting ? 0.7 : 1,
-                            }}
-                        >
-                            Regresar
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={finish}
-                            disabled={submitting || !canFinish}
-                            style={gradientBtn(submitting || !canFinish)}
-                        >
-                            {submitting ? "Enviando..." : "Finalizar"}
-                        </button>
-                    </div>
-
-                    {submitting && (
-                        <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 10, color: palette.primary }}>
-                            <span
-                                style={{
-                                    width: 16,
-                                    height: 16,
-                                    borderRadius: "50%",
-                                    border: `2px solid ${palette.primary}30`,
-                                    borderTopColor: palette.primary,
-                                    animation: "preIntakeSpin 0.9s linear infinite",
-                                    display: "inline-block",
-                                }}
-                            />
-                            Guardando información...
-                        </div>
-                    )}
-
-                    {submitFeedback && (
-                        <div
-                            style={{
-                                marginTop: 12,
-                                padding: 12,
-                                borderRadius: 12,
-                                background: submitFeedback.type === "success" ? "#E8FFF2" : "#FFF1F1",
-                                color: submitFeedback.type === "success" ? "#0E6B3B" : palette.error,
-                                border: submitFeedback.type === "success" ? "1px solid #70D39E" : `1px solid ${palette.error}`,
-                                fontSize: 13,
-                                textAlign: "left",
-                            }}
-                        >
-                            {submitFeedback.message}
-                        </div>
-                    )}
-
-                    <details style={{ marginTop: 16 }}>
-                        <summary>Vista previa JSON</summary>
-                        <pre style={{ background: "#f7f7f7", padding: 12, borderRadius: 8, textAlign: "left" }}>
-                            {JSON.stringify(form, null, 2)}
-                        </pre>
-                    </details>
-                </>
-            )}
                 </div>
             </div>
         </div>
