@@ -1,7 +1,7 @@
 // src/pages/PreIntake.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import logoImage from "../assets/logo.jpg";
+import { palette } from "../utils/colors";
 
 const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.run.app";
 const REDIRECTABLE_FROM = new Set(["IKDC", "IKS", "WOMAC", "KOOS", "LYSHOLM-TEGNER"]);
@@ -114,45 +114,39 @@ export default function PreIntake({ onDone }) {
     }, []);
 
     // Paleta (mismo look & feel)
-    const palette = {
-        primary: "#134669",
-        surface: "#B6DCE7",
-        surfaceAlt: "#E5F2F7",
-        textOnPrimary: "#B6DCE7",
-        textOnSurface: "#134669",
-        error: "#8A1F1F",
-    };
+    // Paleta (mismo look & feel)
+    // palette imported from ../utils/colors
 
     const focusRing = (ok = true) =>
         ok
-            ? `0 0 0 3px rgba(19,70,105,.15), 0 2px 8px rgba(19,70,105,.2)`
-            : `0 0 0 3px rgba(138,31,31,.15), 0 2px 8px rgba(138,31,31,.2)`;
+            ? `0 0 0 3px ${palette.accent}40`
+            : `0 0 0 3px ${palette.error}40`;
 
     const inputStyle = (invalid = false) => ({
         width: "100%",
         padding: "14px 16px",
-        border: `1px solid ${invalid ? palette.error : "rgba(19,70,105,0.2)"}`,
+        border: `1px solid ${invalid ? palette.error : palette.borderColor}`,
         borderRadius: 16,
-        background: "#FFFFFF",
-        color: palette.textOnSurface,
+        background: palette.inputBg,
+        color: palette.primary,
         outline: "none",
         fontSize: 15,
         boxSizing: "border-box",
         transition: "box-shadow .2s ease, border-color .2s ease",
         textAlign: "left",
-        boxShadow: invalid ? "0 10px 25px rgba(138,31,31,0.15)" : "0 12px 28px rgba(19,70,105,0.08)",
+        boxShadow: invalid ? `0 10px 25px ${palette.error}25` : "none",
     });
 
     const labelStyle = {
         fontWeight: 700,
-        color: palette.textOnSurface,
+        color: palette.primary,
         marginBottom: 6,
         display: "block",
         lineHeight: 1.2,
         textAlign: "left",
     };
 
-    const helpStyle = { fontSize: 12, opacity: 0.8, lineHeight: 1.0, color: palette.textOnSurface, marginTop: 12, textAlign: "left" };
+    const helpStyle = { fontSize: 12, opacity: 0.8, lineHeight: 1.0, color: palette.muted, marginTop: 12, textAlign: "left" };
     const errorStyle = { color: palette.error, fontSize: 12, marginTop: 6, textAlign: "left" };
 
     // ===== Lógica =====
@@ -274,21 +268,22 @@ export default function PreIntake({ onDone }) {
         border: "none",
         cursor: disabled ? "not-allowed" : "pointer",
         fontWeight: 700,
-        color: "#FFFFFF",
+        color: palette.textOnPrimary,
         background: disabled
-            ? "linear-gradient(135deg, #8CAFC4, #5E7D93)"
-            : "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-        boxShadow: "0 10px 25px rgba(31,109,165,0.35)",
+            ? palette.buttonDisabled
+            : palette.buttonGradient,
+        boxShadow: disabled ? "none" : `0 12px 32px ${palette.accent}40`,
         transition: "opacity .2s, transform .07s",
         opacity: disabled ? 0.6 : 1,
         textAlign: "center",
     });
 
     const cardStyle = {
-        background: "#e3f0f9ff",
+        background: palette.surfaceAlt,
         borderRadius: 28,
         padding: "28px 22px",
-        boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
+        boxShadow: "0 24px 55px rgba(0,0,0,0.25)",
+        border: `1px solid ${palette.borderColor}`,
     };
 
     // ===== UI (alineado a la izquierda, texto de botones centrado, con padding horizontal de 32px) =====
@@ -297,13 +292,13 @@ export default function PreIntake({ onDone }) {
             style={{
                 minHeight: "100vh",
                 padding: "24px 16px 64px",
-                background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
+                background: palette.pageBackground,
             }}
         >
             <div style={{ maxWidth: 420, margin: "0 auto" }}>
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 32, marginTop: 8 }}>
                     <img
-                        src={logoImage}
+                        src="https://firebasestorage.googleapis.com/v0/b/imadata-demo.firebasestorage.app/o/icons%2Flogo01.png?alt=media&token=25c74df8-1dc7-4fc1-b271-5305656466aa"
                         alt="Logo"
                         style={{
                             width: "28vw",
@@ -312,7 +307,7 @@ export default function PreIntake({ onDone }) {
                             objectFit: "cover",
                             borderRadius: "50%",
                             border: `4px solid ${palette.primary}`,
-                            boxShadow: "0 12px 28px rgba(19,70,105,0.25)",
+                            boxShadow: "0 12px 28px rgba(0,0,0,0.25)",
                         }}
                     />
                 </div>
@@ -329,7 +324,7 @@ export default function PreIntake({ onDone }) {
                     <h2 style={{ marginTop: 4, marginBottom: 8, lineHeight: 0.5, color: palette.primary, textAlign: "left" }}>
                         Información básica
                     </h2>
-                    <div style={{ marginBottom: 18, fontSize: 12, color: palette.textOnSurface, opacity: 0.9, textAlign: "left" }}>
+                    <div style={{ marginBottom: 18, fontSize: 12, color: palette.muted, opacity: 0.9, textAlign: "left" }}>
                         {step === 0 ? "Completa tu nombre y correo." : "Completa tus datos complementarios."}
                     </div>
 
@@ -412,16 +407,16 @@ export default function PreIntake({ onDone }) {
                                                     borderRadius: 999,
                                                     border: "none",
                                                     background: selected
-                                                        ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                                                        : "#F4F6FB",
-                                                    color: selected ? "#FFFFFF" : palette.primary,
+                                                        ? palette.buttonGradient
+                                                        : palette.inputBg,
+                                                    color: selected ? palette.textOnPrimary : palette.primary,
                                                     fontWeight: 700,
                                                     cursor: "pointer",
                                                     transition: "box-shadow .2s ease, transform .07s ease",
                                                     textAlign: "center",
                                                     boxShadow: selected
-                                                        ? "0 12px 28px rgba(31,109,165,0.35)"
-                                                        : "0 6px 18px rgba(19,70,105,0.12)",
+                                                        ? `0 12px 28px ${palette.accent}40`
+                                                        : "none",
                                                 }}
                                                 onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
                                                 onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
@@ -457,9 +452,9 @@ export default function PreIntake({ onDone }) {
                                             alignSelf: "center",
                                             padding: "10px 12px",
                                             borderRadius: 12,
-                                            border: `1px dashed ${palette.primary}`,
-                                            background: palette.surfaceAlt,
-                                            color: palette.textOnSurface,
+                                            border: `1px dashed ${palette.borderColor}`,
+                                            background: palette.inputBg,
+                                            color: palette.primary,
                                             minWidth: 110,
                                             textAlign: "center",
                                             fontWeight: 700,
@@ -493,17 +488,17 @@ export default function PreIntake({ onDone }) {
                                                     borderRadius: 18,
                                                     border: "none",
                                                     background: selected
-                                                        ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                                                        : "#F4F6FB",
-                                                    color: selected ? "#FFFFFF" : palette.primary,
+                                                        ? palette.buttonGradient
+                                                        : palette.inputBg,
+                                                    color: selected ? palette.textOnPrimary : palette.primary,
                                                     fontWeight: 700,
                                                     cursor: "pointer",
                                                     textAlign: "left",
                                                     transition: "box-shadow .2s ease, transform .07s ease",
                                                     minWidth: 0,
                                                     boxShadow: selected
-                                                        ? "0 14px 32px rgba(31,109,165,0.35)"
-                                                        : "0 8px 18px rgba(19,70,105,0.12)",
+                                                        ? `0 14px 32px ${palette.accent}40`
+                                                        : "none",
                                                 }}
                                                 onMouseDown={(e) => (e.currentTarget.style.transform = "scale(.97)")}
                                                 onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
@@ -586,12 +581,12 @@ export default function PreIntake({ onDone }) {
                                         width: "50%",
                                         padding: "12px 0",
                                         borderRadius: 16,
-                                        border: "none",
-                                        background: "#EEF6FA",
+                                        border: `1px solid ${palette.borderColor}`,
+                                        background: palette.inputBg,
                                         color: palette.primary,
                                         cursor: submitting ? "not-allowed" : "pointer",
                                         fontWeight: 700,
-                                        boxShadow: "0 12px 26px rgba(19,70,105,0.12)",
+                                        boxShadow: "none",
                                         opacity: submitting ? 0.7 : 1,
                                     }}
                                 >
@@ -631,9 +626,9 @@ export default function PreIntake({ onDone }) {
                                         marginTop: 12,
                                         padding: 12,
                                         borderRadius: 12,
-                                        background: submitFeedback.type === "success" ? "#E8FFF2" : "#FFF1F1",
-                                        color: submitFeedback.type === "success" ? "#0E6B3B" : palette.error,
-                                        border: submitFeedback.type === "success" ? "1px solid #70D39E" : `1px solid ${palette.error}`,
+                                        background: submitFeedback.type === "success" ? `${palette.success}20` : `${palette.error}20`,
+                                        color: submitFeedback.type === "success" ? palette.success : palette.error,
+                                        border: submitFeedback.type === "success" ? `1px solid ${palette.success}` : `1px solid ${palette.error}`,
                                         fontSize: 13,
                                         textAlign: "left",
                                     }}
@@ -644,7 +639,7 @@ export default function PreIntake({ onDone }) {
 
                             <details style={{ marginTop: 16 }}>
                                 <summary>Vista previa JSON</summary>
-                                <pre style={{ background: "#f7f7f7", padding: 12, borderRadius: 8, textAlign: "left" }}>
+                                <pre style={{ background: palette.inputBg, padding: 12, borderRadius: 8, textAlign: "left", color: palette.muted }}>
                                     {JSON.stringify(form, null, 2)}
                                 </pre>
                             </details>

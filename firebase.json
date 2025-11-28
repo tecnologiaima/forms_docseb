@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "docseb-site",
     "public": "dist",
     "ignore": [
       "firebase.json",

@@ -11,6 +11,7 @@ import {
   IKS_AIDS_DEDUCTIONS,
 } from "../data/iks";
 import { computeIksScores } from "../utils/iksScore";
+import { palette } from "../utils/colors";
 
 function useOwnerId() {
   const { id: pathId } = useParams();
@@ -29,23 +30,13 @@ const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.ru
 const GET_ENDPOINT = "https://get-responses-448238488830.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
-const palette = {
-  primary: "#134669",
-  primaryLight: "#2E9DD7",
-  surface: "#B6DCE7",
-  surfaceAlt: "#E3F0F9",
-  textOnPrimary: "#B6DCE7",
-  textOnSurface: "#134669",
-  accent: "#F6A823",
-  muted: "#5E7579",
-  success: "#0E6B3B",
-  error: "#8A1F1F",
-};
+// ---------- estilos reutilizables ----------
+// palette imported from ../utils/colors
 
 const pageWrapperStyle = {
   minHeight: "100vh",
   padding: "32px 16px 64px",
-  background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
+  background: palette.pageBackground,
 };
 
 const gradientButton = (disabled = false) => ({
@@ -55,11 +46,11 @@ const gradientButton = (disabled = false) => ({
   border: "none",
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  color: "#FFFFFF",
+  color: palette.textOnPrimary,
   background: disabled
-    ? "linear-gradient(135deg, #8CAFC4, #5E7D93)"
-    : "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-  boxShadow: disabled ? "0 6px 18px rgba(31,109,165,0.15)" : "0 12px 32px rgba(31,109,165,0.35)",
+    ? palette.buttonDisabled
+    : palette.buttonGradient,
+  boxShadow: disabled ? "none" : `0 12px 32px ${palette.accent}40`,
   transition: "opacity .2s, transform .07s",
   opacity: disabled ? 0.6 : 1,
   textAlign: "center",
@@ -69,34 +60,34 @@ const secondaryButton = (disabled = false) => ({
   width: "50%",
   padding: "14px 0",
   borderRadius: 16,
-  border: "1px solid rgba(19,70,105,0.4)",
-  background: disabled ? "rgba(255,255,255,0.35)" : "#F4F6FB",
+  border: `1px solid ${palette.borderColor}`,
+  background: disabled ? "rgba(255,255,255,0.05)" : "transparent",
   color: palette.primary,
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  opacity: disabled ? 0.7 : 1,
-  boxShadow: "0 8px 20px rgba(19,70,105,0.12)",
+  opacity: disabled ? 0.5 : 1,
+  boxShadow: "none",
 });
 
 const cardStyle = {
   background: palette.surfaceAlt,
   borderRadius: 28,
   padding: "32px 28px",
-  boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
-  border: "1px solid rgba(19,70,105,0.08)",
+  boxShadow: "0 24px 55px rgba(0,0,0,0.25)",
+  border: `1px solid ${palette.borderColor}`,
 };
 
 const inputStyle = {
   width: "100%",
   padding: "14px 16px",
-  border: "1px solid rgba(19,70,105,0.2)",
+  border: `1px solid ${palette.borderColor}`,
   borderRadius: 16,
-  background: "#FFFFFF",
+  background: palette.inputBg,
   color: palette.primary,
   outline: "none",
   fontSize: 15,
   boxSizing: "border-box",
-  boxShadow: "0 12px 28px rgba(19,70,105,0.08)",
+  boxShadow: "none",
   transition: "box-shadow .2s ease, border-color .2s ease",
 };
 
@@ -112,20 +103,20 @@ function RadioGroup({ name, options, value, onChange }) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "14px 18px",
-            border: value === opt.value ? "none" : "1px solid rgba(19,70,105,0.18)",
+            border: value === opt.value ? "none" : `1px solid ${palette.borderColor}`,
             background:
               value === opt.value
-                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                : "#F4F6FB",
-            color: value === opt.value ? "#FFFFFF" : palette.primary,
+                ? palette.buttonGradient
+                : palette.inputBg,
+            color: value === opt.value ? palette.textOnPrimary : palette.primary,
             borderRadius: 20,
             cursor: "pointer",
             textAlign: "left",
             gap: 12,
             boxShadow:
               value === opt.value
-                ? "0 14px 32px rgba(31,109,165,0.35)"
-                : "0 10px 22px rgba(19,70,105,0.08)",
+                ? `0 14px 32px ${palette.accent}20`
+                : "none",
             transition: "transform .08s ease, box-shadow .2s ease",
           }}
         >
@@ -455,7 +446,7 @@ export default function IKS() {
           onChange={(e) => setAnswers((p) => ({ ...p, contractureDeg: e.target.value === "" ? undefined : Number(e.target.value) }))}
           style={{ ...inputStyle }}
         />
-        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input:focus{border-color:${palette.primaryLight};box-shadow:0 0 0 3px rgba(31,109,165,0.2)}`}</style>
+        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input:focus{border-color:${palette.accent};box-shadow:0 0 0 3px ${palette.accent}40}`}</style>
       </div>
     );
   }
@@ -473,7 +464,7 @@ export default function IKS() {
           onChange={(e) => setAnswers((p) => ({ ...p, extDefDeg: e.target.value === "" ? undefined : Number(e.target.value) }))}
           style={{ ...inputStyle }}
         />
-        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input:focus{border-color:${palette.primaryLight};box-shadow:0 0 0 3px rgba(31,109,165,0.2)}`}</style>
+        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input:focus{border-color:${palette.accent};box-shadow:0 0 0 3px ${palette.accent}40}`}</style>
       </div>
     );
   }
@@ -499,14 +490,14 @@ export default function IKS() {
             gap: 10,
             padding: "12px 14px",
             borderRadius: 20,
-            border: answers.alignOther ? "none" : "1px solid rgba(19,70,105,0.18)",
-            background: answers.alignOther ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)" : "#F4F6FB",
+            border: answers.alignOther ? "none" : `1px solid ${palette.borderColor}`,
+            background: answers.alignOther ? palette.buttonGradient : palette.inputBg,
             color: answers.alignOther ? palette.textOnPrimary : palette.primary,
             cursor: "pointer",
             fontWeight: 600,
             boxShadow: answers.alignOther
-              ? "0 14px 32px rgba(31,109,165,0.35)"
-              : "0 10px 22px rgba(19,70,105,0.08)",
+              ? `0 14px 32px ${palette.accent}20`
+              : "none",
             transition: "transform .08s ease, box-shadow .2s ease",
           }}
         >
@@ -524,7 +515,7 @@ export default function IKS() {
           <strong> 11–15° → -3</strong> por grado excedente · fuera 0–15° u “Otra” → <strong>-20</strong>
         </p>
 
-        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input[type="number"]:focus{border-color:${palette.primaryLight};box-shadow:0 0 0 3px rgba(31,109,165,0.2)}`}</style>
+        <style>{`input::placeholder{color:${palette.primary};opacity:.5}input[type="number"]:focus{border-color:${palette.accent};box-shadow:0 0 0 3px ${palette.accent}40}`}</style>
       </div>
     );
   }
@@ -584,11 +575,11 @@ export default function IKS() {
             width: "100%",
             maxWidth: 520,
             background: palette.surfaceAlt,
-            border: "1px solid rgba(19,70,105,0.12)",
+            border: `1px solid ${palette.borderColor}`,
             borderRadius: 24,
             padding: 24,
             color: palette.primary,
-            boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
+            boxShadow: "0 24px 55px rgba(0,0,0,0.5)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -597,8 +588,8 @@ export default function IKS() {
               onClick={onClose}
               aria-label="Cerrar"
               style={{
-                border: "1px solid rgba(19,70,105,0.2)",
-                background: "#F0F7FA",
+                border: `1px solid ${palette.borderColor}`,
+                background: palette.inputBg,
                 color: palette.primary,
                 borderRadius: 12,
                 padding: "4px 8px",
@@ -621,14 +612,14 @@ export default function IKS() {
             <button
               onClick={onClose}
               style={{
-                background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-                color: "#FFFFFF",
+                background: palette.buttonGradient,
+                color: palette.textOnPrimary,
                 border: "none",
                 borderRadius: 16,
                 padding: "10px 18px",
                 cursor: "pointer",
                 fontWeight: 700,
-                boxShadow: "0 12px 28px rgba(31,109,165,0.35)",
+                boxShadow: `0 12px 28px ${palette.accent}40`,
               }}
             >
               Entendido
@@ -658,14 +649,14 @@ export default function IKS() {
 
     const baseCell = { padding: "12px 14px", borderTop: "1px solid rgba(19,70,105,0.08)", fontSize: 13 };
     const rowStyle = (isTotal = false) => ({
-      background: isTotal ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)" : "rgba(38,152,170,0.06)",
-      color: isTotal ? "#FFFFFF" : palette.primary,
+      background: isTotal ? palette.buttonGradient : "transparent",
+      color: isTotal ? palette.textOnPrimary : palette.primary,
       fontWeight: isTotal ? 700 : 500,
     });
 
     const Ring = ({ value, size = 190, inner = 150, label }) => {
       const v = Math.max(0, Math.min(100, Number(value ?? 0)));
-      const ring = `conic-gradient(#F6A823 ${v * 3.6}deg, rgba(38,152,170,0.18) 0deg)`;
+      const ring = `conic-gradient(${palette.accent} ${v * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
       return (
         <>
           <div style={{ display: "grid", placeItems: "center", margin: "12px 0 4px" }}>
@@ -675,11 +666,11 @@ export default function IKS() {
                   width: inner,
                   height: inner,
                   borderRadius: "50%",
-                  background: "#2698AA",
-                  color: "#fff",
+                  background: palette.surface,
+                  color: palette.primary,
                   display: "grid",
                   placeItems: "center",
-                  boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.14)",
+                  boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.05)",
                 }}
               >
                 <span style={{ fontSize: 52, fontWeight: 800, lineHeight: 1 }}>{v}</span>
@@ -739,16 +730,16 @@ export default function IKS() {
           </div>
 
           <div style={{ display: "grid", gap: 24 }}>
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 24, padding: 20, border: "1px solid rgba(19,70,105,0.08)" }}>
+            <div style={{ background: palette.surfaceAlt, borderRadius: 24, padding: 20, border: `1px solid ${palette.borderColor}` }}>
               <Ring value={r.kneeScore} label="Puntuación de la rodilla (0–100)" />
-              <hr style={{ margin: "16px 0", borderColor: "rgba(19,70,105,0.08)" }} />
+              <hr style={{ margin: "16px 0", borderColor: palette.borderColor }} />
               <h3 style={{ margin: "0 0 12px", color: palette.primary }}>Desglose de la rodilla</h3>
               <div
                 style={{
-                  border: "1px solid rgba(19,70,105,0.2)",
+                  border: `1px solid ${palette.borderColor}`,
                   borderRadius: 20,
                   overflow: "hidden",
-                  boxShadow: "0 12px 28px rgba(19,70,105,0.12)",
+                  boxShadow: "none",
                 }}
               >
                 <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}>
@@ -778,16 +769,16 @@ export default function IKS() {
               </div>
             </div>
 
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 24, padding: 20, border: "1px solid rgba(19,70,105,0.08)" }}>
+            <div style={{ background: palette.surfaceAlt, borderRadius: 24, padding: 20, border: `1px solid ${palette.borderColor}` }}>
               <Ring value={r.functionScore} label="Puntuación de la función (0–100)" />
-              <hr style={{ margin: "16px 0", borderColor: "rgba(19,70,105,0.08)" }} />
+              <hr style={{ margin: "16px 0", borderColor: palette.borderColor }} />
               <h3 style={{ margin: "0 0 12px", color: palette.primary }}>Desglose de la función</h3>
               <div
                 style={{
-                  border: "1px solid rgba(19,70,105,0.2)",
+                  border: `1px solid ${palette.borderColor}`,
                   borderRadius: 20,
                   overflow: "hidden",
-                  boxShadow: "0 12px 28px rgba(19,70,105,0.12)",
+                  boxShadow: "none",
                 }}
               >
                 <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}>
@@ -891,7 +882,7 @@ export default function IKS() {
                   fontSize: 12,
                   letterSpacing: 0.5,
                   textTransform: "uppercase",
-                  color: "rgba(19,70,105,0.7)",
+                  color: palette.muted,
                 }}
               >
                 Cuestionario IKS/KSS
@@ -902,15 +893,15 @@ export default function IKS() {
             </div>
 
             <div style={{ marginBottom: 24 }}>
-              <div style={{ height: 14, background: "rgba(19,70,105,0.12)", borderRadius: 999 }}>
+              <div style={{ height: 14, background: "rgba(255,255,255,0.1)", borderRadius: 999 }}>
                 <div
                   style={{
                     width: `${(Math.min(step + 1, totalSteps) / totalSteps) * 100}%`,
                     height: "100%",
-                    background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
+                    background: palette.buttonGradient,
                     borderRadius: 999,
                     transition: "width .2s ease",
-                    boxShadow: "0 6px 18px rgba(31,109,165,0.3)",
+                    boxShadow: `0 6px 18px ${palette.accent}50`,
                   }}
                 />
               </div>

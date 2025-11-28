@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { WOMAC_QUESTIONS, WOMAC_OPTIONS, SECTION_HEADINGS } from "../data/womac";
 import { computeWomacScores, severityLabel } from "../utils/womacScore";
+import { palette } from "../utils/colors";
 
 function useOwnerId() {
   const { id: pathId } = useParams();
@@ -21,22 +22,13 @@ const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.ru
 const GET_ENDPOINT = "https://get-responses-448238488830.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
-const palette = {
-  primary: "#134669",
-  primaryLight: "#2E9DD7",
-  surface: "#B6DCE7",
-  surfaceAlt: "#E3F0F9",
-  textOnPrimary: "#B6DCE7",
-  accent: "#F6A823",
-  muted: "#5E7579",
-  success: "#0E6B3B",
-  error: "#8A1F1F",
-};
+// ---------- estilos reutilizables ----------
+// palette imported from ../utils/colors
 
 const pageWrapperStyle = {
   minHeight: "100vh",
   padding: "32px 16px 64px",
-  background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
+  background: palette.pageBackground,
 };
 
 const gradientButton = (disabled = false) => ({
@@ -46,11 +38,11 @@ const gradientButton = (disabled = false) => ({
   border: "none",
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  color: "#FFFFFF",
+  color: palette.textOnPrimary,
   background: disabled
-    ? "linear-gradient(135deg, #8CAFC4, #5E7D93)"
-    : "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-  boxShadow: disabled ? "0 6px 18px rgba(31,109,165,0.15)" : "0 12px 32px rgba(31,109,165,0.35)",
+    ? palette.buttonDisabled
+    : palette.buttonGradient,
+  boxShadow: disabled ? "none" : `0 12px 32px ${palette.accent}40`,
   transition: "opacity .2s, transform .07s",
   opacity: disabled ? 0.6 : 1,
   textAlign: "center",
@@ -60,21 +52,21 @@ const secondaryButton = (disabled = false) => ({
   width: "50%",
   padding: "14px 0",
   borderRadius: 16,
-  border: "1px solid rgba(19,70,105,0.4)",
-  background: disabled ? "rgba(255,255,255,0.35)" : "#F4F6FB",
+  border: `1px solid ${palette.borderColor}`,
+  background: disabled ? "rgba(255,255,255,0.05)" : "transparent",
   color: palette.primary,
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  opacity: disabled ? 0.7 : 1,
-  boxShadow: "0 8px 20px rgba(19,70,105,0.12)",
+  opacity: disabled ? 0.5 : 1,
+  boxShadow: "none",
 });
 
 const cardStyle = {
   background: palette.surfaceAlt,
   borderRadius: 28,
   padding: "32px 28px",
-  boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
-  border: "1px solid rgba(19,70,105,0.08)",
+  boxShadow: "0 24px 55px rgba(0,0,0,0.25)",
+  border: `1px solid ${palette.borderColor}`,
 };
 
 // ⬇️ NEW: normalizador – acepta objeto {id: valor} o arreglo [{id, value}, ...]
@@ -115,20 +107,20 @@ function RadioGroup({ q, value, onChange }) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "14px 18px",
-            border: value === opt.value ? "none" : "1px solid rgba(19,70,105,0.18)",
+            border: value === opt.value ? "none" : `1px solid ${palette.borderColor}`,
             background:
               value === opt.value
-                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                : "#F4F6FB",
-            color: value === opt.value ? "#FFFFFF" : palette.primary,
+                ? palette.buttonGradient
+                : palette.inputBg,
+            color: value === opt.value ? palette.textOnPrimary : palette.primary,
             borderRadius: 20,
             cursor: "pointer",
             textAlign: "left",
             gap: 12,
             boxShadow:
               value === opt.value
-                ? "0 14px 32px rgba(31,109,165,0.35)"
-                : "0 10px 22px rgba(19,70,105,0.08)",
+                ? `0 14px 32px ${palette.accent}20`
+                : "none",
             transition: "transform .08s ease, box-shadow .2s ease",
           }}
         >
@@ -328,11 +320,11 @@ export default function WOMAC() {
             width: "100%",
             maxWidth: 520,
             background: palette.surfaceAlt,
-            border: "1px solid rgba(19,70,105,0.12)",
+            border: `1px solid ${palette.borderColor}`,
             borderRadius: 24,
             padding: 24,
             color: palette.primary,
-            boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
+            boxShadow: "0 24px 55px rgba(0,0,0,0.5)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -341,8 +333,8 @@ export default function WOMAC() {
               onClick={onClose}
               aria-label="Cerrar"
               style={{
-                border: "1px solid rgba(19,70,105,0.2)",
-                background: "#F0F7FA",
+                border: `1px solid ${palette.borderColor}`,
+                background: palette.inputBg,
                 color: palette.primary,
                 borderRadius: 12,
                 padding: "4px 8px",
@@ -367,14 +359,14 @@ export default function WOMAC() {
             <button
               onClick={onClose}
               style={{
-                background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-                color: "#FFFFFF",
+                background: palette.buttonGradient,
+                color: palette.textOnPrimary,
                 border: "none",
                 borderRadius: 16,
                 padding: "10px 18px",
                 cursor: "pointer",
                 fontWeight: 700,
-                boxShadow: "0 12px 28px rgba(31,109,165,0.35)",
+                boxShadow: `0 12px 28px ${palette.accent}40`,
               }}
             >
               Entendido
@@ -442,9 +434,9 @@ export default function WOMAC() {
               </button>
             </div>
 
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 24, padding: 20, border: "1px solid rgba(19,70,105,0.08)" }}>
+            <div style={{ background: palette.surfaceAlt, borderRadius: 24, padding: 20, border: `1px solid ${palette.borderColor}` }}>
               {(() => {
-                const ring = `conic-gradient(#F6A823 ${normTotal * 3.6}deg, rgba(38,152,170,0.18) 0deg)`;
+                const ring = `conic-gradient(${palette.accent} ${normTotal * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
                 return (
                   <div style={{ display: "grid", placeItems: "center", margin: "12px 0" }}>
                     <div
@@ -455,11 +447,11 @@ export default function WOMAC() {
                           width: 150,
                           height: 150,
                           borderRadius: "50%",
-                          background: "#2698AA",
-                          color: "#fff",
+                          background: palette.surface,
+                          color: palette.primary,
                           display: "grid",
                           placeItems: "center",
-                          boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.14)",
+                          boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.05)",
                         }}
                       >
                         <span style={{ fontSize: 52, fontWeight: 800, lineHeight: 1 }}>{normTotal}</span>
@@ -477,8 +469,8 @@ export default function WOMAC() {
 
               {(() => {
                 const rowStyle = (isTotal = false) => ({
-                  background: isTotal ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)" : "rgba(38,152,170,0.06)",
-                  color: isTotal ? "#FFFFFF" : palette.primary,
+                  background: isTotal ? palette.buttonGradient : "transparent",
+                  color: isTotal ? palette.textOnPrimary : palette.primary,
                   fontWeight: isTotal ? 700 : 500,
                 });
 
@@ -603,7 +595,7 @@ export default function WOMAC() {
                 fontSize: 12,
                 letterSpacing: 0.5,
                 textTransform: "uppercase",
-                color: "rgba(19,70,105,0.7)",
+                color: palette.muted,
               }}
             >
               Cuestionario WOMAC
@@ -617,12 +609,12 @@ export default function WOMAC() {
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <div style={{ height: 14, background: "rgba(19,70,105,0.12)", borderRadius: 999 }}>
+            <div style={{ height: 14, background: "rgba(255,255,255,0.1)", borderRadius: 999 }}>
               <div
                 style={{
                   width: `${((step + 1) / total) * 100}%`,
                   height: "100%",
-                  background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
+                  background: palette.buttonGradient,
                   borderRadius: 999,
                   transition: "width .2s ease",
                   boxShadow: "0 6px 18px rgba(31,109,165,0.3)",

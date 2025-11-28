@@ -4,6 +4,7 @@ import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 
 import { ikdcQuestions } from "../data/ikdcQuestions";
 import { computeIkdcScore } from "../utils/ikdcScore";
+import { palette } from "../utils/colors";
 
 function useOwnerId() {
   const { id: pathId } = useParams();
@@ -16,23 +17,13 @@ const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.ru
 const GET_ENDPOINT = "https://get-responses-448238488830.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
-const palette = {
-  primary: "#134669",
-  primaryLight: "#2E9DD7",
-  surface: "#B6DCE7",
-  surfaceAlt: "#E3F0F9",
-  textOnPrimary: "#B6DCE7",
-  textOnSurface: "#134669",
-  accent: "#F6A823",
-  muted: "#5E7579",
-  success: "#0E6B3B",
-  error: "#8A1F1F",
-};
+// ---------- estilos reutilizables ----------
+// palette imported from ../utils/colors
 
 const pageWrapperStyle = {
   minHeight: "100vh",
   padding: "32px 16px 64px",
-  background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
+  background: palette.pageBackground,
 };
 
 const gradientButton = (disabled = false) => ({
@@ -42,11 +33,11 @@ const gradientButton = (disabled = false) => ({
   border: "none",
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  color: "#FFFFFF",
+  color: palette.textOnPrimary,
   background: disabled
-    ? "linear-gradient(135deg, #8CAFC4, #5E7D93)"
-    : "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-  boxShadow: disabled ? "0 6px 18px rgba(31,109,165,0.15)" : "0 12px 32px rgba(31,109,165,0.35)",
+    ? palette.buttonDisabled
+    : palette.buttonGradient,
+  boxShadow: disabled ? "none" : `0 12px 32px ${palette.accent}40`,
   transition: "opacity .2s, transform .07s",
   opacity: disabled ? 0.6 : 1,
   textAlign: "center",
@@ -56,21 +47,21 @@ const secondaryButton = (disabled = false) => ({
   width: "50%",
   padding: "14px 0",
   borderRadius: 16,
-  border: "1px solid rgba(19,70,105,0.4)",
-  background: disabled ? "rgba(255,255,255,0.35)" : "#F4F6FB",
+  border: `1px solid ${palette.borderColor}`,
+  background: disabled ? "rgba(255,255,255,0.05)" : "transparent",
   color: palette.primary,
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  opacity: disabled ? 0.7 : 1,
-  boxShadow: "0 8px 20px rgba(19,70,105,0.12)",
+  opacity: disabled ? 0.5 : 1,
+  boxShadow: "none",
 });
 
 const cardStyle = {
   background: palette.surfaceAlt,
   borderRadius: 28,
   padding: "32px 28px",
-  boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
-  border: "1px solid rgba(19,70,105,0.08)",
+  boxShadow: "0 24px 55px rgba(0,0,0,0.25)",
+  border: `1px solid ${palette.borderColor}`,
 };
 
 // ---------- componentes de UI ----------
@@ -96,10 +87,10 @@ function Scale10({ q, value, onChange }) {
 
       <div
         style={{
-          background: "rgba(19,70,105,0.08)",
+          background: palette.inputBg,
           borderRadius: 999,
           padding: "12px 16px",
-          boxShadow: "inset 0 6px 18px rgba(19,70,105,0.12)",
+          boxShadow: "inset 0 2px 6px rgba(0,0,0,0.2)",
         }}
       >
         <input
@@ -115,11 +106,11 @@ function Scale10({ q, value, onChange }) {
             outline: "none",
             cursor: "pointer",
             WebkitAppearance: "none",
-            background: `linear-gradient(to right, #1F6DA5 ${Math.max(
+            background: `linear-gradient(to right, ${palette.accent} ${Math.max(
               0,
               Math.min(100, percentage)
-            )}%, rgba(31,109,165,0.1) ${Math.max(0, Math.min(100, percentage))}%)`,
-            boxShadow: "0 6px 12px rgba(19,70,105,0.25)",
+            )}%, rgba(255,255,255,0.1) ${Math.max(0, Math.min(100, percentage))}%)`,
+            boxShadow: "none",
           }}
         />
       </div>
@@ -134,9 +125,9 @@ function Scale10({ q, value, onChange }) {
           justifyContent: "center",
           padding: "6px 18px",
           borderRadius: 16,
-          background: "#FFFFFF",
-          border: "1px solid rgba(19,70,105,0.1)",
-          boxShadow: "0 8px 20px rgba(19,70,105,0.12)",
+          background: palette.surface,
+          border: `1px solid ${palette.borderColor}`,
+          boxShadow: "0 8px 20px rgba(0,0,0,0.1)",
         }}
       >
         <strong>{value ?? "-"}</strong>
@@ -150,18 +141,18 @@ function Scale10({ q, value, onChange }) {
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg,#1F6DA5,#2E9DD7);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 10px rgba(25,87,129,0.35);
+            background: ${palette.accent};
+            border: 2px solid ${palette.surface};
+            box-shadow: 0 0 10px ${palette.accent}60;
             cursor: pointer;
           }
           input[type="range"]::-moz-range-thumb {
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg,#1F6DA5,#2E9DD7);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 10px rgba(25,87,129,0.35);
+            background: ${palette.accent};
+            border: 2px solid ${palette.surface};
+            box-shadow: 0 0 10px ${palette.accent}60;
             cursor: pointer;
           }
         `}
@@ -181,20 +172,20 @@ function RadioGroup({ q, value, onChange }) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "14px 18px",
-            border: value === opt.value ? "none" : "1px solid rgba(19,70,105,0.18)",
+            border: value === opt.value ? "none" : `1px solid ${palette.borderColor}`,
             background:
               value === opt.value
-                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                : "#F4F6FB",
-            color: value === opt.value ? "#FFFFFF" : palette.primary,
+                ? palette.buttonGradient
+                : palette.inputBg,
+            color: value === opt.value ? palette.textOnPrimary : palette.primary,
             borderRadius: 20,
             cursor: "pointer",
             textAlign: "left",
             gap: 12,
             boxShadow:
               value === opt.value
-                ? "0 14px 32px rgba(31,109,165,0.35)"
-                : "0 10px 22px rgba(19,70,105,0.08)",
+                ? `0 14px 32px ${palette.accent}20`
+                : "none",
             transition: "transform .08s ease, box-shadow .2s ease",
           }}
         >
@@ -483,7 +474,7 @@ export default function IKDC() {
                     fontSize: 12,
                     letterSpacing: 0.6,
                     textTransform: "uppercase",
-                    color: "rgba(19,70,105,0.7)",
+                    color: palette.muted,
                   }}
                 >
                   Resultados listos
@@ -499,8 +490,8 @@ export default function IKDC() {
                   height: 44,
                   borderRadius: "50%",
                   border: "none",
-                  background: "linear-gradient(135deg, #F6A823, #FFD185)",
-                  color: palette.primary,
+                  background: palette.buttonGradient,
+                  color: palette.textOnPrimary,
                   cursor: "pointer",
                   fontWeight: 800,
                   fontSize: 20,
@@ -721,7 +712,7 @@ export default function IKDC() {
                 fontSize: 12,
                 letterSpacing: 0.5,
                 textTransform: "uppercase",
-                color: "rgba(19,70,105,0.7)",
+                color: palette.muted,
               }}
             >
               Cuestionario IKDC
@@ -732,15 +723,15 @@ export default function IKDC() {
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <div style={{ height: 14, background: "rgba(19,70,105,0.12)", borderRadius: 999 }}>
+            <div style={{ height: 14, background: "rgba(255,255,255,0.1)", borderRadius: 999 }}>
               <div
                 style={{
                   width: `${((step + 1) / total) * 100}%`,
                   height: "100%",
-                  background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
+                  background: palette.buttonGradient,
                   borderRadius: 999,
                   transition: "width .2s ease",
-                  boxShadow: "0 6px 18px rgba(31,109,165,0.3)",
+                  boxShadow: `0 6px 18px ${palette.accent}50`,
                 }}
               />
             </div>

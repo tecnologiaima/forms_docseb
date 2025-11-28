@@ -4,6 +4,7 @@ import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 
 import { lysholmQuestions, tegnerQuestion } from "../data/lysholmTegner";
 import { computeLysholmScore, interpretLysholm, findTegnerLabel } from "../utils/lysholmTegner";
+import { palette } from "../utils/colors";
 
 const allQuestions = [...lysholmQuestions, tegnerQuestion];
 
@@ -19,22 +20,13 @@ const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.ru
 const GET_ENDPOINT = "https://get-responses-448238488830.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
-const palette = {
-  primary: "#134669",
-  primaryLight: "#2E9DD7",
-  surface: "#B6DCE7",
-  surfaceAlt: "#E3F0F9",
-  textOnPrimary: "#B6DCE7",
-  accent: "#F6A823",
-  muted: "#5E7579",
-  success: "#0E6B3B",
-  error: "#8A1F1F",
-};
+// ---------- estilos reutilizables ----------
+// palette imported from ../utils/colors
 
 const pageWrapperStyle = {
   minHeight: "100vh",
   padding: "32px 16px 64px",
-  background: "linear-gradient(180deg, #2E9DD7 0%, #1F6DA5 100%)",
+  background: palette.pageBackground,
 };
 
 const gradientButton = (disabled = false) => ({
@@ -44,11 +36,11 @@ const gradientButton = (disabled = false) => ({
   border: "none",
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  color: "#FFFFFF",
+  color: palette.textOnPrimary,
   background: disabled
-    ? "linear-gradient(135deg, #8CAFC4, #5E7D93)"
-    : "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
-  boxShadow: disabled ? "0 6px 18px rgba(31,109,165,0.15)" : "0 12px 32px rgba(31,109,165,0.35)",
+    ? palette.buttonDisabled
+    : palette.buttonGradient,
+  boxShadow: disabled ? "none" : `0 12px 32px ${palette.accent}40`,
   transition: "opacity .2s, transform .07s",
   opacity: disabled ? 0.6 : 1,
   textAlign: "center",
@@ -58,21 +50,21 @@ const secondaryButton = (disabled = false) => ({
   width: "50%",
   padding: "14px 0",
   borderRadius: 16,
-  border: "1px solid rgba(19,70,105,0.4)",
-  background: disabled ? "rgba(255,255,255,0.35)" : "#F4F6FB",
+  border: `1px solid ${palette.borderColor}`,
+  background: disabled ? "rgba(255,255,255,0.05)" : "transparent",
   color: palette.primary,
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 700,
-  opacity: disabled ? 0.7 : 1,
-  boxShadow: "0 8px 20px rgba(19,70,105,0.12)",
+  opacity: disabled ? 0.5 : 1,
+  boxShadow: "none",
 });
 
 const cardStyle = {
   background: palette.surfaceAlt,
   borderRadius: 28,
   padding: "32px 28px",
-  boxShadow: "0 24px 55px rgba(19,70,105,0.16)",
-  border: "1px solid rgba(19,70,105,0.08)",
+  boxShadow: "0 24px 55px rgba(0,0,0,0.25)",
+  border: `1px solid ${palette.borderColor}`,
 };
 
 // ⬇️ NEW: normalizador (acepta objeto {id:valor} o arreglo [{id,value},...])
@@ -113,20 +105,20 @@ function RadioGroup({ q, value, onChange }) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "14px 18px",
-            border: value === opt.value ? "none" : "1px solid rgba(19,70,105,0.18)",
+            border: value === opt.value ? "none" : `1px solid ${palette.borderColor}`,
             background:
               value === opt.value
-                ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)"
-                : "#F4F6FB",
-            color: value === opt.value ? "#FFFFFF" : palette.primary,
+                ? palette.buttonGradient
+                : palette.inputBg,
+            color: value === opt.value ? palette.textOnPrimary : palette.primary,
             borderRadius: 20,
             cursor: "pointer",
             textAlign: "left",
             gap: 12,
             boxShadow:
               value === opt.value
-                ? "0 14px 32px rgba(31,109,165,0.35)"
-                : "0 10px 22px rgba(19,70,105,0.08)",
+                ? `0 14px 32px ${palette.accent}20`
+                : "none",
             transition: "transform .08s ease, box-shadow .2s ease",
           }}
         >
@@ -313,16 +305,16 @@ export default function LysholmTegner() {
         <div
           onClick={(e) => e.stopPropagation()}
           style={{
-            width: "100%", maxWidth: 520, background: "#ffffff",
-            border: "1px solid #B6DCE7", borderRadius: 16, padding: 16,
-            color: "#134669", boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
+            width: "100%", maxWidth: 520, background: palette.surfaceAlt,
+            border: `1px solid ${palette.borderColor}`, borderRadius: 16, padding: 16,
+            color: palette.primary, boxShadow: "0 24px 55px rgba(0,0,0,0.5)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <h3 style={{ margin: 0 }}>¿Cómo se calcula Lysholm?</h3>
             <button
               onClick={onClose}
-              style={{ border: "1px solid #B6DCE7", background: "#F0F7FA", color: "#134669", borderRadius: 8, padding: "4px 8px", cursor: "pointer", fontWeight: 700 }}
+              style={{ border: `1px solid ${palette.borderColor}`, background: palette.inputBg, color: palette.primary, borderRadius: 8, padding: "4px 8px", cursor: "pointer", fontWeight: 700 }}
             >
               ×
             </button>
@@ -340,7 +332,7 @@ export default function LysholmTegner() {
           <div style={{ marginTop: 16, textAlign: "right" }}>
             <button
               onClick={onClose}
-              style={{ background: "#134669", color: "#B6DCE7", border: "1px solid #B6DCE7", borderRadius: 12, padding: "8px 14px", cursor: "pointer", fontWeight: 600 }}
+              style={{ background: palette.buttonGradient, color: palette.textOnPrimary, border: "none", borderRadius: 12, padding: "8px 14px", cursor: "pointer", fontWeight: 600 }}
             >
               Entendido
             </button>
@@ -359,16 +351,16 @@ export default function LysholmTegner() {
         <div
           onClick={(e) => e.stopPropagation()}
           style={{
-            width: "100%", maxWidth: 520, background: "#ffffff",
-            border: "1px solid #B6DCE7", borderRadius: 16, padding: 16,
-            color: "#134669", boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
+            width: "100%", maxWidth: 520, background: palette.surfaceAlt,
+            border: `1px solid ${palette.borderColor}`, borderRadius: 16, padding: 16,
+            color: palette.primary, boxShadow: "0 24px 55px rgba(0,0,0,0.5)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <h3 style={{ margin: 0 }}>¿Qué es la escala de Tegner?</h3>
             <button
               onClick={onClose}
-              style={{ border: "1px solid #B6DCE7", background: "#F0F7FA", color: "#134669", borderRadius: 8, padding: "4px 8px", cursor: "pointer", fontWeight: 700 }}
+              style={{ border: `1px solid ${palette.borderColor}`, background: palette.inputBg, color: palette.primary, borderRadius: 8, padding: "4px 8px", cursor: "pointer", fontWeight: 700 }}
             >
               ×
             </button>
@@ -384,7 +376,7 @@ export default function LysholmTegner() {
           <div style={{ marginTop: 16, textAlign: "right" }}>
             <button
               onClick={onClose}
-              style={{ background: "#134669", color: "#B6DCE7", border: "1px solid #B6DCE7", borderRadius: 12, padding: "8px 14px", cursor: "pointer", fontWeight: 600 }}
+              style={{ background: palette.buttonGradient, color: palette.textOnPrimary, border: "none", borderRadius: 12, padding: "8px 14px", cursor: "pointer", fontWeight: 600 }}
             >
               Entendido
             </button>
@@ -446,10 +438,10 @@ export default function LysholmTegner() {
               </button>
             </div>
 
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 24, padding: 20, border: "1px solid rgba(19,70,105,0.08)" }}>
+            <div style={{ background: palette.surfaceAlt, borderRadius: 24, padding: 20, border: `1px solid ${palette.borderColor}` }}>
               {(() => {
                 const pct = Math.max(0, Math.min(100, Number(score ?? 0)));
-                const ring = `conic-gradient(#F6A823 ${pct * 3.6}deg, rgba(38,152,170,0.18) 0deg)`;
+                const ring = `conic-gradient(${palette.accent} ${pct * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
                 return (
                   <div style={{ display: "grid", placeItems: "center", margin: "12px 0" }}>
                     <div
@@ -467,11 +459,11 @@ export default function LysholmTegner() {
                           width: 150,
                           height: 150,
                           borderRadius: "50%",
-                          background: "#2698AA",
-                          color: "#fff",
+                          background: palette.surface,
+                          color: palette.primary,
                           display: "grid",
                           placeItems: "center",
-                          boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.14)",
+                          boxShadow: "inset 0 0 0 8px rgba(255,255,255,0.05)",
                         }}
                       >
                         <span style={{ fontSize: 52, fontWeight: 800, lineHeight: 1 }}>
@@ -492,8 +484,8 @@ export default function LysholmTegner() {
               {(() => {
                 const baseCell = { padding: "12px 14px", borderTop: "1px solid rgba(19,70,105,0.08)", fontSize: 13 };
                 const rowStyle = (tag) => ({
-                  background: lyBand === tag ? "linear-gradient(135deg, #1F6DA5, #2E9DD7)" : "rgba(38,152,170,0.06)",
-                  color: lyBand === tag ? "#FFFFFF" : palette.primary,
+                  background: lyBand === tag ? palette.buttonGradient : "transparent",
+                  color: lyBand === tag ? palette.textOnPrimary : palette.primary,
                   fontWeight: lyBand === tag ? 700 : 500,
                 });
 
@@ -527,7 +519,7 @@ export default function LysholmTegner() {
               })()}
             </div>
 
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 24, padding: 20, border: "1px solid rgba(19,70,105,0.08)" }}>
+            <div style={{ background: palette.surfaceAlt, borderRadius: 24, padding: 20, border: `1px solid ${palette.borderColor}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h3 style={{ margin: 0, color: palette.primary }}>Escala de Actividad de Tegner</h3>
                 <button
@@ -539,8 +531,8 @@ export default function LysholmTegner() {
                     height: 40,
                     borderRadius: "50%",
                     border: "none",
-                    background: "linear-gradient(135deg, #F6A823, #FFD185)",
-                    color: palette.primary,
+                    background: palette.buttonGradient,
+                    color: palette.textOnPrimary,
                     cursor: "pointer",
                     fontWeight: 800,
                     fontSize: 18,
@@ -548,7 +540,7 @@ export default function LysholmTegner() {
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    boxShadow: "0 10px 20px rgba(246,168,35,0.25)",
+                    boxShadow: `0 10px 20px ${palette.accent}40`,
                   }}
                 >
                   ?
@@ -557,7 +549,7 @@ export default function LysholmTegner() {
 
               {(() => {
                 const pct = Math.max(0, Math.min(100, (tegnerVal / 10) * 100));
-                const ring = `conic-gradient(#F6A823 ${pct * 3.6}deg, rgba(38,152,170,0.18) 0deg)`;
+                const ring = `conic-gradient(${palette.accent} ${pct * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
                 return (
                   <div style={{ display: "grid", placeItems: "center", margin: "12px 0" }}>
                     <div style={{ width: 160, height: 160, borderRadius: "50%", background: ring, display: "grid", placeItems: "center" }}>
@@ -566,11 +558,11 @@ export default function LysholmTegner() {
                           width: 124,
                           height: 124,
                           borderRadius: "50%",
-                          background: "#2698AA",
-                          color: "#fff",
+                          background: palette.surface,
+                          color: palette.primary,
                           display: "grid",
                           placeItems: "center",
-                          boxShadow: "inset 0 0 0 6px rgba(255,255,255,0.14)",
+                          boxShadow: "inset 0 0 0 6px rgba(255,255,255,0.05)",
                         }}
                       >
                         <span style={{ fontSize: 40, fontWeight: 800, lineHeight: 1 }}>{tegnerVal}</span>
@@ -589,9 +581,9 @@ export default function LysholmTegner() {
                   style={{
                     marginTop: 12,
                     padding: "10px 12px",
-                    border: "1px solid rgba(19,70,105,0.2)",
+                    border: `1px solid ${palette.borderColor}`,
                     borderRadius: 16,
-                    background: "rgba(38,152,170,0.06)",
+                    background: palette.inputBg,
                     color: palette.primary,
                     lineHeight: 1.5,
                     fontSize: 13,
@@ -674,7 +666,7 @@ export default function LysholmTegner() {
                 fontSize: 12,
                 letterSpacing: 0.5,
                 textTransform: "uppercase",
-                color: "rgba(19,70,105,0.7)",
+                color: palette.muted,
               }}
             >
               Cuestionario Lysholm & Tegner
@@ -685,15 +677,15 @@ export default function LysholmTegner() {
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <div style={{ height: 14, background: "rgba(19,70,105,0.12)", borderRadius: 999 }}>
+            <div style={{ height: 14, background: "rgba(255,255,255,0.1)", borderRadius: 999 }}>
               <div
                 style={{
                   width: `${((step + 1) / total) * 100}%`,
                   height: "100%",
-                  background: "linear-gradient(135deg, #1F6DA5, #2E9DD7)",
+                  background: palette.buttonGradient,
                   borderRadius: 999,
                   transition: "width .2s ease",
-                  boxShadow: "0 6px 18px rgba(31,109,165,0.3)",
+                  boxShadow: `0 6px 18px ${palette.accent}50`,
                 }}
               />
             </div>
