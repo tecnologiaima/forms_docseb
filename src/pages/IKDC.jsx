@@ -12,8 +12,8 @@ function useOwnerId() {
   return decodeURIComponent(pathId ?? queryId ?? "");
 }
 
-const ENDPOINT = "https://register-responses-229745866329.northamerica-south1.run.app";
-const GET_ENDPOINT = "https://get-responses-229745866329.northamerica-south1.run.app";
+const ENDPOINT = "https://register-responses-867466317608.northamerica-south1.run.app";
+const GET_ENDPOINT = "https://get-responses-867466317608.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
 const palette = {
