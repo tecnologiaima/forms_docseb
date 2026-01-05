@@ -18,8 +18,8 @@ function useOwnerId() {
 }
 
 // ⬇️ NEW: endpoints
-const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.run.app";
-const GET_ENDPOINT = "https://get-responses-448238488830.northamerica-south1.run.app";
+const ENDPOINT = "https://register-responses-867466317608.northamerica-south1.run.app";
+const GET_ENDPOINT = "https://get-responses-867466317608.northamerica-south1.run.app";
 
 // ---------- estilos reutilizables ----------
 // ---------- estilos reutilizables ----------

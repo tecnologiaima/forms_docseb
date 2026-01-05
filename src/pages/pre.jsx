@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { palette } from "../utils/colors";
 
-const ENDPOINT = "https://register-responses-448238488830.northamerica-south1.run.app";
+const ENDPOINT = "https://register-responses-867466317608.northamerica-south1.run.app";
 const REDIRECTABLE_FROM = new Set(["IKDC", "IKS", "WOMAC", "KOOS", "LYSHOLM-TEGNER"]);
 
 /**
@@ -60,7 +60,7 @@ async function checkEmailExists(email) {
     const cleanEmail = email?.trim();
     if (!cleanEmail) throw new Error("Ingresa un correo válido.");
 
-    const res = await fetch("https://search-email-229745866329.northamerica-south1.run.app", {
+    const res = await fetch("https://search-email-867466317608.northamerica-south1.run.app", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: cleanEmail }),
