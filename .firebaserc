@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "aurora-4e980"
+    "default": "docseb-abg",
+    "docseb-abg": "docseb-abg"
   }
 }
